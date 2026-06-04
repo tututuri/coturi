@@ -1,0 +1,30 @@
+**Master Prompt for AI Studio:**
+
+Create a comprehensive full-stack social media services platform (SMM panel) with the following features:
+
+1. **Tech Stack & Libraries**:
+   - React 18, Vite, Tailwind CSS, TypeScript, Firebase (Firestore & Auth), Lucide React (for icons), React Router.
+
+2. **Core Functionalities**:
+   - Authentication (Email/Password, Google).
+   - "Wallet" functionality where users deposit funds via multiple methods (Bank Transfer, Opay, Crypto, Selar). Users must see a confirmation dialog before submitting payment details. Once paid, they must provide their transaction reference to an admin for manual verification on a WhatsApp number.
+   - Products & Services listing fetching from Firestore (Categories: TikTok, Instagram, Twitter, etc.). Provide detailed service descriptions with a sleek UI.
+   - A Cart/Checkout flow that deducts user's wallet balance inside Firestore.
+   - User Dashboard displaying order history, deposit history, and wallet balance with a polished transaction UI including loading spinners.
+   - Admin Dashboard to manage users (edit roles, update passwords via field, change wallet balance), manage orders (change status), manage products (CRUD), and edit global site settings (deposit accounts, accepted currencies).
+
+3. **Design & Theming**:
+   - A highly modern, dark/light mode capable interface using Tailwind CSS.
+   - Glassmorphism effects, gradient borders, and smooth transitions on hover.
+   - Top Navigation and Mobile bottom navigation bar.
+   - Clean forms with clear labels, and subtle input focusing rings (e.g. `focus:ring-primary/50`).
+   - Use `lucide-react` heavily for visual cues (Dashboards, checkmarks, arrows).
+
+4. **Database Scaffolding (Firestore)**:
+   - `users`: id, name, email, walletBalance, currency, role ('user' | 'admin').
+   - `products`: id, title, description, price, category, imageUrl.
+   - `orders`: id, buyerId, productId, status, link(user inputted), amount.
+   - `deposits`: id, userId, amount, method, reference, status ('pending' | 'approved').
+   - `siteSettings`: global settings containing WhatsApp numbers, default currencies, and custom payment gateways.
+
+Generate the complete multi-page SPA with these specifications, ensuring perfect responsive layout and loading indicators everywhere network requests are made.

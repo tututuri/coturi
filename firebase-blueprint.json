@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role, wallet, and basic info",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "currency": { "type": "string" },
+        "country": { "type": "string" },
+        "walletBalance": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "wishlist": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["email", "currency", "walletBalance", "createdAt", "role"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "icon": { "type": "string" },
+        "iconUrl": { "type": "string" },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["name", "slug", "sortOrder"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product catalog item",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string" },
+        "stockCount": { "type": "number" },
+        "deliveryType": { "type": "string", "enum": ["manual", "instant"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "imageUrl": { "type": "string" },
+        "iconUrl": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "description", "price", "currency", "stockCount", "deliveryType", "status", "categoryId", "createdAt"]
+    },
+    "Credential": {
+      "title": "Credential",
+      "description": "Encrypted digital account payload",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "accountData": { "type": "string" },
+        "isSold": { "type": "boolean" },
+        "soldToOrderId": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["productId", "accountData", "isSold", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "User purchase order",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "productId": { "type": "string" },
+        "credentialId": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "deliveryStatus": { "type": "string", "enum": ["pending", "delivered"] },
+        "deliveredAt": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["buyerId", "productId", "amount", "currency", "paymentStatus", "deliveryStatus", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Product review",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Deposit": {
+      "title": "Deposit",
+      "description": "Wallet top-up request",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "reference": { "type": "string" },
+        "receiptUrl": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "amount", "currency", "status", "createdAt"]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Available payment configuration",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "category": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "accountDetails": { "type": "string" },
+        "instructions": { "type": "string" }
+      },
+      "required": ["name", "type", "category", "isActive", "sortOrder"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories list"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products catalog"
+    },
+    "/credentials/{credentialId}": {
+      "schema": { "$ref": "#/entities/Credential" },
+      "description": "Available digital credentials for sale"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Orders made by users"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Reviews on products"
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/Deposit" },
+      "description": "User deposit requests"
+    },
+    "/paymentMethods/{paymentMethodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Available methods to deposit"
+    }
+  }
+}
